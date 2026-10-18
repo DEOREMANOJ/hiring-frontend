@@ -1,16 +1,57 @@
-# React + Vite
+# Smart Hiring Platform: Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React frontend for the Smart Hiring Platform.
 
-Currently, two official plugins are available:
+Backend repo: https://github.com/DEOREMANOJ/smart-hiring-platform
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+**Everyone**
+- Register and login, with the JWT saved in `localStorage`
+- Protected routes (redirect to login when not authenticated)
+- Role-based navbar
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Candidates**
+- Browse jobs with search (keyword, location, minimum salary) and pagination
+- Apply to a job and see a clear message if already applied
+- "Check match" shows a skill match score with matched and missing skills
+- "My Skills" page to save skills
+- "My Applications" page with colored status badges
 
-## Expanding the ESLint configuration
+**Recruiters**
+- Post jobs
+- "My Jobs" list
+- Applicants page with a status dropdown that only offers valid next steps
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech stack
+
+React, Vite, React Router, Axios, Context API
+
+## Project structure
+
+```
+src/
+  api/api.js              axios instance, adds the JWT to every request
+  context/AuthContext.jsx logged-in user and token
+  components/Navbar.jsx
+  pages/                  Login, Register, Home, Profile, MyApplications,
+                          PostJob, MyJobs, Applicants
+  App.jsx                 routes and PrivateRoute
+```
+
+## Run locally
+
+Requirements: Node.js 18 or newer, and the backend running on `http://localhost:8080`.
+
+```
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+The backend must allow the origin `http://localhost:5173` (CORS), which is already configured there.
+
+## What I learned
+
+Context API for auth state, axios interceptors, protected routes, role-based UI, handling loading, error, and empty states, and calling a secured REST API.
