@@ -23,6 +23,17 @@ Backend repo: https://github.com/DEOREMANOJ/smart-hiring-platform
 - "My Jobs" list
 - Applicants page with a status dropdown that only offers valid next steps
 
+## Screenshots
+
+### Job search and match score
+![Jobs](screenshots/jobs.png)
+
+### My Applications
+![My Applications](screenshots/applications.png)
+
+### Recruiter: Applicants and status workflow
+![Applicants](screenshots/applicants.png)
+
 ## Tech stack
 
 React, Vite, React Router, Axios, Context API
